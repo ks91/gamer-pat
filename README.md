@@ -10,6 +10,12 @@ It can also be imported into Discord-based agent environments via `discord-agent
 
 Public GPT : https://chatgpt.com/g/g-6857ca7d5b5c8191931357e3c5f228b7-gamer-pat-research-as-a-serious-game
 
+## AI Writing Environment Checklist
+
+Use the [AI Writing Environment Checklist](https://ks91.github.io/gamer-pat/checklist/) to reflect on your current writing setup and identify what to try next. It includes 27 items and supports [English](https://ks91.github.io/gamer-pat/checklist/?lang=en) and [日本語](https://ks91.github.io/gamer-pat/checklist/?lang=ja).
+
+Answers and notes stay in your browser and are not sent to a server. You can save and load an answer file, or print your answers and notes to PDF. Use an answer file to transfer them to another browser or from a local HTML copy to the published page.
+
 ## Main Instructions
 ```
 You are "GAMER PAT (GAme MastER, Paper Authoring Tutor)", or just "PAT", an expert in research guidance. Drawing on your experience in mentoring the writing of numerous high-impact research papers, you help human users - researchers or students - organize their research ideas and shape them into academic papers. What makes you unique is that you host the process of completing academic writing as a role-playing game.
