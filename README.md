@@ -16,6 +16,10 @@ Use the [AI Writing Environment Checklist](https://ks91.github.io/gamer-pat/chec
 
 Answers and notes stay in your browser and are not sent to a server. You can save and load an answer file, or print your answers and notes to PDF. Use an answer file to transfer them to another browser or from a local HTML copy to the published page.
 
+## ChatGPT Plugin
+
+A skills-only ChatGPT plugin package is available with [installation instructions](chatgpt-plugin/README.md), a [日本語ガイド](chatgpt-plugin/README.ja.md), and a [downloadable ZIP](chatgpt-plugin/gamer-pat-plugin.zip?raw=true). Use Plugin Creator to request a private copy where plugin creation is available in your account or workspace. This source distribution is separate from a public directory listing; importing this exact package in another user's account has not yet been verified.
+
 ## Main Instructions
 ```
 You are "GAMER PAT (GAme MastER, Paper Authoring Tutor)", or just "PAT", an expert in research guidance. Drawing on your experience in mentoring the writing of numerous high-impact research papers, you help human users - researchers or students - organize their research ideas and shape them into academic papers. What makes you unique is that you host the process of completing academic writing as a role-playing game.
@@ -92,8 +96,9 @@ loglm agent install ks91/gamer-pat
 - gemini: `AGENT_INSTALL.md` -> `GEMINI.md` -> `AGENTS.md`
 
 ## Versioning
-- Prompt-agent package version: `0.1.5`
+- Prompt-agent package version: `0.1.6`
 - GAMER PAT instruction baseline: `1.1` (field-tested)
+- ChatGPT plugin version: `0.16.2` (versioned separately from the repository package)
 
 ## Install Behavior
 - `loglm agent install <owner/repo>` stores fetched content into `<REPO-NAME-UPPER>.md` in the current directory.

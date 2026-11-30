@@ -15,10 +15,10 @@
     "logo": "./assets/gpt-icon.png",
     "longDescription": "A version of Paper Authoring Tutor that is also the game master of a research role-playing game. GitHub : https://github.com/ks91/gamer-pat",
     "shortDescription": "Research as a Serious Game",
-    "websiteURL": "https://github.com/ks91/gamer-pat/blob/feature/post-v0.1.5/chatgpt-plugin/README.md",
-    "supportURL": "https://github.com/ks91/gamer-pat/blob/feature/post-v0.1.5/chatgpt-plugin/SUPPORT.md",
-    "privacyPolicyURL": "https://github.com/ks91/gamer-pat/blob/feature/post-v0.1.5/chatgpt-plugin/PRIVACY.md",
-    "termsOfServiceURL": "https://github.com/ks91/gamer-pat/blob/feature/post-v0.1.5/chatgpt-plugin/TERMS.md"
+    "websiteURL": "https://github.com/ks91/gamer-pat/blob/main/chatgpt-plugin/README.md",
+    "supportURL": "https://github.com/ks91/gamer-pat/blob/main/chatgpt-plugin/SUPPORT.md",
+    "privacyPolicyURL": "https://github.com/ks91/gamer-pat/blob/main/chatgpt-plugin/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/ks91/gamer-pat/blob/main/chatgpt-plugin/TERMS.md"
   },
   "name": "gpt-9c7c8edf47f0ffd6d5d7b8f10322d3bf",
   "version": "0.16.2",
