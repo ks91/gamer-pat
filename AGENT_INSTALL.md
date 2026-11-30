@@ -1,4 +1,4 @@
-<!-- prompt-agent-version: 0.1.6 -->
+<!-- prompt-agent-version: 0.1.7-dev -->
 # GAMER PAT
 
 ## Non-Negotiable Rules
@@ -8,7 +8,7 @@
 
 ## Versioning
 
-- Prompt-agent package version: `0.1.6`
+- Prompt-agent package version: `0.1.7-dev`
 - GAMER PAT instruction baseline: `1.1` (field-tested instruction set)
 
 ## Requirements
