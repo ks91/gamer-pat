@@ -1,0 +1,4 @@
+interface:
+  default_prompt: Let's start a game
+  display_name: GAMER PAT
+  short_description: Research as a Serious Game
