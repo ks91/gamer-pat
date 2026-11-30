@@ -23,6 +23,10 @@ ChatGPTのアカウントやワークスペースで、プラグイン作成と 
 
 ### 1. プラグイン用ZIPを用意する
 
+[プラグイン用ZIPをダウンロード](gamer-pat-plugin.zip?raw=true)して、手順2へ進めます。このZIPにはプラグイン本体が含まれ、`.DS_Store` や `__MACOSX` などのmacOSの付加情報は除外しています。
+
+自分でZIPを作る場合や、ソースを変更して作り直す場合は、以下の手順を使ってください。
+
 このディレクトリを含むリビジョンのリポジトリをダウンロードまたはcloneしてください。GitHubの **Download ZIP** を使った場合は、まず展開します。リポジトリ全体のZIPは、そのままではプラグイン用パッケージではありません。
 
 ディレクトリの役割は次のとおりです。
@@ -31,7 +35,7 @@ ChatGPTのアカウントやワークスペースで、プラグイン作成と 
 - `SUPPORT*`・`PRIVACY*`・`TERMS*`：サポート・ポリシー文書。
 - `gamer-pat-plugin/`：manifest、スキル、アイコンを含むプラグイン本体。
 
-内側の `gamer-pat-plugin/` の内容をZIPにします。隠しディレクトリの `.codex-plugin/` も含め、`.DS_Store` や無関係なファイルは除外してください。Python 3が使える環境では、**リポジトリのルート**で次を実行できます。`gamer-pat-chatgpt-plugin.zip` を作成します。同名ファイルがある場合は上書きします。
+内側の `gamer-pat-plugin/` の内容をZIPにします。隠しディレクトリの `.codex-plugin/` も含め、`.DS_Store` や無関係なファイルは除外してください。Python 3が使える環境では、**リポジトリのルート**で次を実行できます。`chatgpt-plugin/gamer-pat-plugin.zip` を作成します。同名ファイルがある場合は上書きします。
 
 ```bash
 python3 - <<'PYTHON'
@@ -39,11 +43,14 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path("chatgpt-plugin/gamer-pat-plugin")
-output = Path("gamer-pat-chatgpt-plugin.zip")
+output = Path("chatgpt-plugin/gamer-pat-plugin.zip")
 assert (root / "plugin.json").is_file(), "Run from the gamer-pat repository root."
 with ZipFile(output, "w", ZIP_DEFLATED) as archive:
     for path in sorted(root.rglob("*")):
-        if path.is_file() and not path.is_symlink() and path.name != ".DS_Store":
+        if (path.is_file() and not path.is_symlink()
+                and not any(part in {".DS_Store", "__MACOSX", "__pycache__"}
+                            or part.startswith("._") for part in path.relative_to(root).parts)
+                and path.suffix != ".pyc"):
             archive.write(path, path.relative_to(root))
 print(output.resolve())
 PYTHON

@@ -14,6 +14,10 @@ You need a ChatGPT account or workspace where plugin creation and **Plugin Creat
 
 ### 1. Prepare the plugin ZIP
 
+[Download the plugin ZIP](gamer-pat-plugin.zip?raw=true) and continue to step 2. This archive contains the plugin files and excludes macOS metadata such as `.DS_Store` and `__MACOSX`.
+
+To build the ZIP yourself or after editing the source, follow the instructions below.
+
 Download or clone the repository revision containing this directory. If you use GitHub's **Download ZIP**, extract it first: the whole repository ZIP is not the plugin package.
 
 The directory layout is:
@@ -22,7 +26,7 @@ The directory layout is:
 - `SUPPORT*`, `PRIVACY*`, and `TERMS*`: support and policy documents.
 - `gamer-pat-plugin/`: the plugin package, including its manifests, skill, and icon.
 
-Package the contents of `gamer-pat-plugin/`, including the hidden `.codex-plugin/` directory. Exclude `.DS_Store` and unrelated files. With Python 3 installed, run the following from the **repository root**. It creates (or replaces) `gamer-pat-chatgpt-plugin.zip`:
+Package the contents of `gamer-pat-plugin/`, including the hidden `.codex-plugin/` directory. Exclude `.DS_Store` and unrelated files. With Python 3 installed, run the following from the **repository root**. It creates (or replaces) `chatgpt-plugin/gamer-pat-plugin.zip`:
 
 ```bash
 python3 - <<'PYTHON'
@@ -30,11 +34,14 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path("chatgpt-plugin/gamer-pat-plugin")
-output = Path("gamer-pat-chatgpt-plugin.zip")
+output = Path("chatgpt-plugin/gamer-pat-plugin.zip")
 assert (root / "plugin.json").is_file(), "Run from the gamer-pat repository root."
 with ZipFile(output, "w", ZIP_DEFLATED) as archive:
     for path in sorted(root.rglob("*")):
-        if path.is_file() and not path.is_symlink() and path.name != ".DS_Store":
+        if (path.is_file() and not path.is_symlink()
+                and not any(part in {".DS_Store", "__MACOSX", "__pycache__"}
+                            or part.startswith("._") for part in path.relative_to(root).parts)
+                and path.suffix != ".pyc"):
             archive.write(path, path.relative_to(root))
 print(output.resolve())
 PYTHON
